@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Criado por Roberto Siqueira · Estúdio Basileus -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estúdio Basileus · Em breve</title>
+<meta name="description" content="Sites sob medida para negócios reais. O site do Estúdio Basileus está sendo feito à mão. Enquanto isso, fale com o Roberto pelo Instagram.">
+<meta name="theme-color" content="#05070D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Estúdio Basileus · Em breve">
+<meta property="og:description" content="Sites sob medida para negócios reais. O site do estúdio está a caminho.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preload" href="../fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* O céu acompanha a hora de quem visita. Roda antes de pintar a tela, para não piscar.
+   Para testar outra hora: ?hora=6 (ou ?hora=17:45). */
+window.basileusFase = function () {
+  var q = /[?&]hora=(\d{1,2})(?::(\d{2}))?/.exec(location.search), d = new Date();
+  var m = q ? (+q[1] % 24) * 60 + (+(q[2] || 0)) : d.getHours() * 60 + d.getMinutes();
+  var f = m < 300 ? "noite" : m < 420 ? "aurora" : m < 900 ? "dia" : m < 1050 ? "tarde" : m < 1140 ? "crepusculo" : "noite";
+  return { fase: f, tema: (f === "noite" || f === "crepusculo") ? "escuro" : "claro", minutos: m, simulada: !!q };
+};
+(function () { var f = window.basileusFase(), h = document.documentElement; h.dataset.fase = f.fase; h.dataset.tema = f.tema; })();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="coroa" viewBox="0 0 60 44"><path d="M6 34 L3 12 L17 23 L30 5 L43 23 L57 12 L54 34 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M8 40 H52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- o céu: cor da hora (CSS) + estrelas, nuvens e estrelas cadentes (canvas, desenhado pelo script.js) -->
+<div class="ceu" aria-hidden="true"></div>
+<canvas class="astros" id="astros" aria-hidden="true"></canvas>
+
+<div class="pagina">
+  <header class="topo">
+    <span class="marca"><svg class="coroa" aria-hidden="true"><use href="#coroa"/></svg>Estúdio Basileus</span>
+    <span class="breve brilha"><i class="pulso" aria-hidden="true"></i>Em breve</span>
+  </header>
+
+  <!-- ΒΑΣΙΛΕΥΣ como constelação: desenhada pelo script.js; decorativa -->
+  <div class="constelacao" id="constelacao" aria-hidden="true"></div>
+
+  <main class="texto">
+    <p class="rot">Site do estúdio em construção</p>
+    <h1>Sites sob medida para negócios reais.</h1>
+    <p class="apoio">O nosso site está sendo feito à mão e fica pronto em breve. Enquanto isso, a conversa acontece no direct.</p>
+    <a class="botao brilha" href="https://ig.me/m/roberto.obasileu" target="_blank" rel="noopener">Falar no direct <span aria-hidden="true">→</span></a>
+  </main>
+
+  <footer class="rodape">
+    <span>Criado por Roberto Siqueira · Estúdio Basileus</span>
+    <span class="hora" id="hora">O céu desta página acompanha a sua hora</span>
+  </footer>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

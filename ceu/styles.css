@@ -1,0 +1,195 @@
+/* Estúdio Basileus · Em breve · Variação "o céu"
+   Criado por Roberto Siqueira · Estúdio Basileus
+   Identidade provisória do estúdio. Regra das cores: ouro só sobre escuro, sangue-de-boi só sobre claro.
+   O céu muda com a hora (data-fase); o texto troca de tema junto (data-tema). */
+
+@font-face{font-family:"Fraunces";src:url("../fonts/fraunces-latin-var.woff2") format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../fonts/manrope-latin-var.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/plexmono-latin-500.woff2") format("woff2");font-weight:500;font-display:swap}
+
+/* o ângulo do brilho que gira no botão e no "Em breve" */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+:root{
+  /* cores da marca */
+  --obsidiana:#121316;
+  --pedra:#DEDBD4;
+  --ouro:#C5A059;
+  --sangue:#561B18;
+
+  /* céu por fase: topo, meio e horizonte (ver DESIGN.md) */
+  --noite-1:#05070D;--noite-2:#0B1020;--noite-3:#121316;
+  --aurora-1:#8E95BF;--aurora-2:#D9B3BE;--aurora-3:#F2D2A9;
+  --dia-1:#6FA3D4;--dia-2:#A9D0EE;--dia-3:#EAEDE8;
+  --tarde-1:#86A6C6;--tarde-2:#E3CFA9;--tarde-3:#EFDDBE;
+  --crep-1:#141A33;--crep-2:#33223D;--crep-3:#5E2D25;
+
+  /* tipografia */
+  --titulo:"Fraunces",Georgia,serif;
+  --texto:"Manrope","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --fvs-titulo:"opsz" 36,"SOFT" 0,"WONK" 0;
+
+  /* medidas */
+  --margem:clamp(20px,4.2vw,56px);
+  --linha-letra:1.6;        /* espessura das linhas da constelação (unidades do SVG) */
+  --raio-astro:3.4;
+
+  /* movimento */
+  --curva-traco:cubic-bezier(.65,0,.35,1);   /* a linha entre estrelas: entra e sai devagar */
+  --curva-entrada:cubic-bezier(.16,1,.3,1);  /* textos assentando */
+  --dur-letra:.9s;
+  --passo-letra:.14s;
+  --dur-texto:.9s;
+  --ciclo-brilho:6s;                         /* a cada 6 s, uma volta de brilho */
+}
+
+/* tema escuro (noite e crepúsculo) */
+:root,[data-tema="escuro"]{
+  --tinta:#E4E1DA;--apoio:#B9B5AC;--acento:var(--ouro);--brilho:var(--ouro);
+  --fio:rgba(228,225,218,.16);--linha:rgba(228,225,218,.34);--astro:#E4E1DA;
+}
+/* tema claro (aurora, dia e tarde) */
+[data-tema="claro"]{
+  --tinta:#121316;--apoio:#2E3036;--acento:var(--sangue);--brilho:var(--sangue);
+  --fio:rgba(18,19,22,.2);--linha:rgba(86,27,24,.42);--astro:var(--sangue);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--noite-1)}
+body{color:var(--tinta);font:400 1rem/1.6 var(--texto);-webkit-font-smoothing:antialiased;transition:color .8s}
+a{color:inherit}
+
+/* ---------- o céu ---------- */
+.ceu,.astros{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.ceu{z-index:-2;background:linear-gradient(180deg,var(--c1) 0%,var(--c2) 58%,var(--c3) 100%)}
+.astros{z-index:-1}
+[data-fase="noite"]{--c1:var(--noite-1);--c2:var(--noite-2);--c3:var(--noite-3)}
+[data-fase="aurora"]{--c1:var(--aurora-1);--c2:var(--aurora-2);--c3:var(--aurora-3)}
+[data-fase="dia"]{--c1:var(--dia-1);--c2:var(--dia-2);--c3:var(--dia-3)}
+[data-fase="tarde"]{--c1:var(--tarde-1);--c2:var(--tarde-2);--c3:var(--tarde-3)}
+[data-fase="crepusculo"]{--c1:var(--crep-1);--c2:var(--crep-2);--c3:var(--crep-3)}
+html[data-fase]{background:var(--c1)}
+
+/* ---------- a página ---------- */
+.pagina{
+  min-height:100vh;min-height:100svh;
+  display:grid;
+  grid-template-rows:auto minmax(120px,1fr) auto auto;
+  grid-template-areas:"topo" "insc" "texto" "rodape";
+  gap:clamp(14px,2.6vh,32px);
+  padding:max(var(--margem),env(safe-area-inset-top)) var(--margem) max(calc(var(--margem)*.8),env(safe-area-inset-bottom));
+}
+
+/* topo */
+.topo{grid-area:topo;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.marca{display:inline-flex;align-items:center;gap:10px;font:700 1.05rem/1 var(--titulo);font-variation-settings:var(--fvs-titulo);letter-spacing:.005em}
+.coroa{width:26px;height:19px;color:var(--acento);flex:none}
+
+/* "Em breve": ponto que pulsa (em obra, ao vivo) + brilho que gira de tempos em tempos */
+.breve{display:inline-flex;align-items:center;gap:.7em;font:500 .72rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acento);border:1px solid var(--fio);padding:.7em 1em}
+.pulso{width:6px;height:6px;background:var(--acento);flex:none}
+.js.pronto .pulso{animation:pulsar 2.4s ease-in-out infinite}
+@keyframes pulsar{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* a constelação */
+.constelacao{grid-area:insc;position:relative;min-height:120px;display:flex;align-items:center;justify-content:center}
+.constelacao svg{width:100%;height:100%;max-height:100%;display:block;overflow:visible}
+.constelacao .tracos path{fill:none;stroke:var(--linha);stroke-width:var(--linha-letra);stroke-linecap:round;stroke-linejoin:round;transition:stroke .8s}
+.constelacao .astro{fill:var(--astro);transform-box:fill-box;transform-origin:center;transition:fill .8s,transform .35s var(--curva-entrada)}
+.constelacao .astro.perto{fill:var(--acento);transform:scale(1.7)}
+
+/* as linhas são traçadas letra a letra; as estrelas acendem quando a letra fecha e depois cintilam */
+.js .constelacao path{stroke-dasharray:1;stroke-dashoffset:1}
+.js.pronto .constelacao path{animation:tracar calc(var(--dur-letra)/var(--n)) var(--curva-traco) forwards;animation-delay:calc(var(--i)*var(--passo-letra) + var(--j)*var(--dur-letra)/var(--n) + .25s)}
+@keyframes tracar{to{stroke-dashoffset:0}}
+.js .constelacao .astro{opacity:0}
+.js.pronto .constelacao .astro{animation:acender .6s var(--curva-entrada) forwards,cintilar var(--cint,3.6s) ease-in-out infinite;animation-delay:calc(var(--i)*var(--passo-letra) + var(--dur-letra) + .1s),calc(var(--i)*var(--passo-letra) + var(--dur-letra) + .8s + var(--fase-cint,0s))}
+@keyframes acender{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:scale(1)}}
+@keyframes cintilar{0%,100%{opacity:1}50%{opacity:.4}}
+.js.desenhada .constelacao path{stroke-dasharray:none;stroke-dashoffset:0;animation:none}   /* refeita após mudar a tela: sem repetir */
+.js.desenhada .constelacao .astro{opacity:1;animation:cintilar var(--cint,3.6s) ease-in-out var(--fase-cint,0s) infinite}
+
+/* texto */
+.texto{grid-area:texto;max-width:34rem}
+.rot{font:500 .74rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acento);margin-bottom:12px}
+h1{font:740 clamp(1.85rem,4.4vw,3.4rem)/1.08 var(--titulo);font-variation-settings:var(--fvs-titulo);letter-spacing:-.012em;margin-bottom:14px;text-wrap:balance}
+.apoio{color:var(--apoio);font-size:clamp(1rem,1.25vw,1.12rem);max-width:31rem;margin-bottom:22px;text-wrap:pretty;transition:color .8s}
+
+/* o botão é sempre escuro (obsidiana), em qualquer céu: o ouro dele fica sempre sobre escuro */
+.botao{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;background:var(--obsidiana);color:#E4E1DA;border:1px solid rgba(197,160,89,.35);text-decoration:none;font:600 1rem/1 var(--texto);letter-spacing:.01em;transition:background-color .3s var(--curva-entrada),color .3s var(--curva-entrada)}
+.botao span{color:var(--ouro);transition:transform .3s var(--curva-entrada),color .3s var(--curva-entrada)}
+.botao:active{background:var(--ouro);color:var(--obsidiana)}
+.botao:active span{color:var(--obsidiana)}
+.botao:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
+@media (hover:hover){
+  .botao:hover{background:var(--ouro);color:var(--obsidiana)}
+  .botao:hover span{color:var(--obsidiana);transform:translateX(4px)}
+}
+
+/* o brilho que gira: um arco de luz percorre a borda, uma volta a cada ciclo, e some */
+.brilha{position:relative;isolation:isolate}
+.brilha::before{
+  content:"";position:absolute;inset:-1px;padding:2px;pointer-events:none;opacity:0;
+  background:conic-gradient(from var(--ang),transparent 0deg 240deg,var(--brilho) 330deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+.botao.brilha{--brilho:var(--ouro)}
+.js.pronto .brilha::before{animation:volta var(--ciclo-brilho) linear infinite}
+.js.pronto .botao.brilha::before{animation-delay:2.2s}
+.js.pronto .breve.brilha::before{animation-delay:5.2s}
+@keyframes volta{
+  0%{--ang:0deg;opacity:0}
+  4%{opacity:1}
+  30%{opacity:1}
+  36%{--ang:360deg;opacity:0}
+  100%{--ang:360deg;opacity:0}
+}
+
+/* rodapé */
+.rodape{grid-area:rodape;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;padding-top:14px;border-top:1px solid var(--fio);font:500 .7rem/1.5 var(--mono);letter-spacing:.06em;color:var(--apoio)}
+.hora{color:var(--tinta)}
+
+/* entrada dos textos (só com JavaScript; sem ele tudo já aparece) */
+.js .topo,.js .texto>*,.js .rodape{opacity:0;transform:translateY(14px)}
+.js.pronto .topo,.js.pronto .texto>*,.js.pronto .rodape{animation:assentar var(--dur-texto) var(--curva-entrada) forwards}
+.js.pronto .topo{animation-delay:.05s}
+.js.pronto .texto>*:nth-child(1){animation-delay:1.05s}
+.js.pronto .texto>*:nth-child(2){animation-delay:1.15s}
+.js.pronto .texto>*:nth-child(3){animation-delay:1.27s}
+.js.pronto .texto>*:nth-child(4){animation-delay:1.39s}
+.js.pronto .rodape{animation-delay:1.55s}
+@keyframes assentar{to{opacity:1;transform:none}}
+
+/* computador */
+@media (min-width:900px){
+  .pagina{grid-template-rows:auto 1fr auto auto}
+  .texto{max-width:40rem}
+}
+
+/* celular deitado e telas baixas */
+@media (max-height:560px) and (orientation:landscape){
+  .pagina{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"topo topo" "insc texto" "rodape rodape";align-items:center}
+  .pagina{gap:10px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  h1{font-size:clamp(1.35rem,3.4vw,2rem);margin-bottom:8px}
+  .apoio{font-size:.9rem;line-height:1.5;margin-bottom:12px}
+  .rot{margin-bottom:6px}
+  .botao{min-height:44px}
+  .rodape{padding-top:8px}
+  .rodape .hora{display:none}
+}
+
+/* celulares pequenos */
+@media (max-height:700px) and (orientation:portrait){
+  .pagina{gap:12px}
+  .apoio{margin-bottom:16px}
+}
+
+/* reduzir movimento: tudo visível e parado (o céu continua acompanhando a hora) */
+@media (prefers-reduced-motion:reduce){
+  .js .constelacao path{stroke-dasharray:none;stroke-dashoffset:0;animation:none!important}
+  .js .constelacao .astro{opacity:1;animation:none!important}
+  .js .topo,.js .texto>*,.js .rodape{opacity:1;transform:none;animation:none!important}
+  .js .pulso,.js .brilha::before{animation:none!important}
+}
