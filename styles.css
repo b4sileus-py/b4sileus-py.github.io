@@ -45,10 +45,11 @@ a{color:inherit}
 
 .pagina{
   position:relative;z-index:1;
-  min-height:100vh;min-height:100svh;
+  /* a primeira tela deixa aparecer o começo dos projetos, para convidar a rolar */
+  min-height:calc(100vh - 48px);min-height:calc(100svh - 48px);
   display:grid;
-  grid-template-rows:auto minmax(120px,1fr) auto auto;
-  grid-template-areas:"topo" "insc" "texto" "rodape";
+  grid-template-rows:auto minmax(120px,1fr) auto;
+  grid-template-areas:"topo" "insc" "texto";
   gap:clamp(14px,2.6vh,32px);
   padding:max(var(--margem),env(safe-area-inset-top)) var(--margem) max(calc(var(--margem)*.8),env(safe-area-inset-bottom));
 }
@@ -115,8 +116,50 @@ h1{font:740 clamp(1.85rem,4.4vw,3.4rem)/1.08 var(--titulo);font-variation-settin
 .js.pronto .breve.brilha::before{animation-delay:5.2s}
 @keyframes volta{0%{--ang:0deg;opacity:0}4%{opacity:1}30%{opacity:1}36%{--ang:360deg;opacity:0}100%{--ang:360deg;opacity:0}}
 
+/* botões do topo: WhatsApp em destaque, Instagram discreto */
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.link-sec{display:inline-flex;align-items:center;min-height:44px;color:var(--claro-2);font:500 .95rem/1 var(--texto);text-decoration:underline;text-decoration-color:var(--obs-borda);text-underline-offset:6px;transition:color .3s var(--curva-entrada),text-decoration-color .3s var(--curva-entrada)}
+.link-sec:focus-visible{outline:2px solid var(--claro);outline-offset:4px}
+@media (hover:hover){.link-sec:hover{color:var(--claro);text-decoration-color:var(--ouro)}}
+
+/* projetos recentes */
+.projetos{position:relative;z-index:1;padding:clamp(56px,9vh,96px) var(--margem) clamp(40px,7vh,72px);max-width:1180px;margin:0 auto}
+.projetos h2{font:740 clamp(1.6rem,3.6vw,2.6rem)/1.1 var(--titulo);font-variation-settings:var(--fvs-titulo);letter-spacing:-.01em;margin-bottom:clamp(22px,3.5vh,36px);text-wrap:balance}
+.cards{list-style:none;display:grid;gap:14px}
+.card a{display:grid;grid-template-columns:clamp(96px,28vw,132px) 1fr;gap:16px;align-items:stretch;padding:12px;border:1px solid var(--obs-borda);background:rgba(18,19,22,.78);text-decoration:none;transition:border-color .35s var(--curva-entrada),background-color .35s var(--curva-entrada)}
+.card img{width:100%;height:100%;aspect-ratio:9/16;object-fit:cover;object-position:50% 0;display:block;background:#1b1c20;transition:transform .6s var(--curva-entrada)}
+.card .info{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;padding:4px 4px 4px 0}
+.card .tipo{font:500 .66rem/1.45 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ouro)}
+.card .nome{font:720 1.32rem/1.15 var(--titulo);font-variation-settings:var(--fvs-titulo);color:var(--claro)}
+.card .resumo{color:var(--claro-2);font-size:.94rem;line-height:1.5}
+.card .ver{margin-top:6px;font:600 .92rem/1 var(--texto);color:var(--claro)}
+.card .ver span{color:var(--ouro);display:inline-block;transition:transform .3s var(--curva-entrada)}
+.card a:focus-visible{outline:2px solid var(--claro);outline-offset:4px}
+/* o destaque (Latos): capa grande no alto */
+.card.destaque a{grid-template-columns:1fr;gap:0;padding:0}
+.card.destaque img{aspect-ratio:4/3;object-position:50% 38%}
+.card.destaque .info{padding:18px 18px 20px}
+.card.destaque .nome{font-size:1.7rem}
+@media (hover:hover){
+  .card a:hover{border-color:rgba(197,160,89,.6)}
+  .card a:hover .ver span{transform:translateX(4px)}
+  .card a:hover img{transform:scale(1.02)}
+}
+.card a{overflow:hidden}
+.fecho{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:clamp(28px,5vh,48px);padding-top:24px;border-top:1px solid var(--obs-borda)}
+.fecho p{font:700 clamp(1.15rem,2.2vw,1.5rem)/1.25 var(--titulo);font-variation-settings:var(--fvs-titulo)}
+
+@media (min-width:760px){
+  .cards{grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto}
+  .card.destaque{grid-row:span 2}
+  .card.destaque a{height:100%;grid-template-rows:minmax(0,1fr) auto}
+  /* a capa não dita a altura: ocupa o que os dois cards da direita deixam */
+  .card.destaque img{aspect-ratio:auto;height:100%;min-height:300px;contain:size;object-position:50% 34%}
+}
+
 /* rodapé */
-.rodape{grid-area:rodape;display:flex;justify-content:flex-start;padding-top:14px;border-top:1px solid var(--obs-borda);font:500 .7rem/1.5 var(--mono);letter-spacing:.06em;color:var(--claro-2)}
+.rodape{position:relative;z-index:1;display:flex;justify-content:flex-start;margin:0 var(--margem);padding:14px 0 max(calc(var(--margem)*.8),env(safe-area-inset-bottom));border-top:1px solid var(--obs-borda);font:500 .7rem/1.5 var(--mono);letter-spacing:.06em;color:var(--claro-2)}
+@media (min-width:1180px){.rodape{max-width:calc(1180px - 2*var(--margem));margin:0 auto}}
 
 /* entrada dos textos */
 .js .topo,.js .texto>*,.js .rodape{opacity:0;transform:translateY(14px)}
@@ -130,13 +173,13 @@ h1{font:740 clamp(1.85rem,4.4vw,3.4rem)/1.08 var(--titulo);font-variation-settin
 @keyframes assentar{to{opacity:1;transform:none}}
 
 @media (min-width:900px){
-  .pagina{grid-template-rows:auto 1fr auto auto}
+  .pagina{grid-template-rows:auto 1fr auto}
   .texto{max-width:40rem}
 }
 
 /* celular deitado e telas baixas */
 @media (max-height:560px) and (orientation:landscape){
-  .pagina{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"topo topo" "insc texto" "rodape rodape";align-items:center;gap:10px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .pagina{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;grid-template-areas:"topo topo" "insc texto";align-items:center;gap:10px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
   h1{font-size:clamp(1.35rem,3.4vw,2rem);margin-bottom:8px}
   .apoio{font-size:.9rem;line-height:1.5;margin-bottom:12px}
   .rot{margin-bottom:6px}
