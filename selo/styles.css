@@ -1,0 +1,140 @@
+/* Estúdio Basileus · Em breve · Variação "o selo"
+   Criado por Roberto Siqueira · Estúdio Basileus
+   Identidade provisória do estúdio, lado claro: pedra + sangue-de-boi (ouro não entra no claro). */
+
+@font-face{font-family:"Fraunces";src:url("../fonts/fraunces-latin-var.woff2") format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../fonts/manrope-latin-var.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/plexmono-latin-500.woff2") format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  /* cores */
+  --pedra:#DEDBD4;          /* fundo */
+  --pedra-cla:#EEECE7;      /* marca do papel sob o selo */
+  --fio:#BDB8AE;            /* fios finos */
+  --tinta:#121316;          /* texto e botão */
+  --apoio:#55524C;          /* texto de apoio no claro */
+  --sangue:#561B18;         /* o lacre e os rótulos */
+  --sangue-relevo:#6E2722;  /* relevo do lacre: um tom acima, sem brilho */
+  --sangue-sulco:#3E1210;   /* sulcos do lacre: um tom abaixo */
+
+  /* tipografia */
+  --titulo:"Fraunces",Georgia,serif;
+  --texto:"Manrope","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --fvs-titulo:"opsz" 36,"SOFT" 0,"WONK" 0;
+
+  /* medidas */
+  --margem:clamp(20px,4.2vw,56px);
+  --selo:clamp(132px,24vh,220px);
+
+  /* movimento */
+  --curva-carimbo:cubic-bezier(.55,0,.85,.35);   /* desce acelerando, como mão que carimba */
+  --curva-assenta:cubic-bezier(.16,1,.3,1);       /* textos e selo se acomodando */
+  --dur-descida:.42s;
+  --dur-assenta:.5s;
+  --giro-anel:90s;                                 /* o lema gira devagar em volta do selo */
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--pedra)}
+body{background:var(--pedra);color:var(--tinta);font:400 1rem/1.6 var(--texto);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+.pagina{
+  min-height:100vh;min-height:100svh;
+  display:grid;grid-template-rows:auto 1fr auto;
+  padding:max(var(--margem),env(safe-area-inset-top)) var(--margem) max(calc(var(--margem)*.8),env(safe-area-inset-bottom));
+}
+
+/* topo: como o cabeçalho de um documento */
+.topo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--fio)}
+.marca{font:700 1.05rem/1 var(--titulo);font-variation-settings:var(--fvs-titulo);letter-spacing:.005em}
+.data{font:500 .72rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--sangue)}
+
+/* centro */
+.centro{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(18px,4vh,48px) 0}
+
+/* o selo */
+.selo{position:relative;width:var(--selo);height:var(--selo);margin-bottom:clamp(16px,3.4vh,36px);border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.selo svg{position:relative;width:100%;height:100%;display:block;overflow:visible;transform-origin:50% 50%}
+.selo:focus-visible{outline:2px solid var(--tinta);outline-offset:8px}
+.cera{fill:var(--sangue)}
+.relevo{fill:none;stroke:var(--sangue-relevo);stroke-width:2}
+.relevo.fino{stroke:var(--sangue-sulco);stroke-width:1.5}
+.lema{font:500 10.5px/1 var(--mono);letter-spacing:.2em;fill:var(--pedra)}
+.giro{transform-origin:100px 100px}
+.mono{font:740 64px/1 var(--titulo);font-variation-settings:var(--fvs-titulo);fill:var(--pedra)}
+
+/* a marca que o carimbo deixa no papel: um anel fino que se abre e some */
+.marca-papel{position:absolute;inset:6%;border:1px solid var(--sangue);border-radius:50%;opacity:0;pointer-events:none}
+
+/* textos */
+.rot{font:500 .74rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sangue);margin-bottom:12px}
+h1{font:740 clamp(1.8rem,4.6vw,3.3rem)/1.08 var(--titulo);font-variation-settings:var(--fvs-titulo);letter-spacing:-.012em;max-width:16ch;margin-bottom:14px;text-wrap:balance}
+.apoio{color:var(--apoio);font-size:clamp(1rem,1.25vw,1.1rem);max-width:30rem;margin-bottom:22px;text-wrap:pretty}
+.botao{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 24px;background:var(--tinta);color:var(--pedra);text-decoration:none;font:600 .98rem/1 var(--texto);letter-spacing:.01em;transition:background-color .3s var(--curva-assenta)}
+.botao span{transition:transform .3s var(--curva-assenta)}
+.botao:active{background:var(--sangue)}
+.botao:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
+@media (hover:hover){
+  .botao:hover{background:var(--sangue)}
+  .botao:hover span{transform:translateX(4px)}
+}
+
+.rodape{display:flex;justify-content:center;text-align:center;text-wrap:balance;padding-top:14px;border-top:1px solid var(--fio);font:500 .7rem/1.5 var(--mono);letter-spacing:.06em;color:var(--apoio)}
+
+/* ---------- movimento (só com JavaScript) ---------- */
+.js .selo svg{opacity:0}
+.js .topo,.js .centro>:not(.selo),.js .rodape{opacity:0;transform:translateY(12px)}
+
+/* 1. os textos chegam primeiro, como o documento */
+.js.pronto .topo{animation:assentar .8s var(--curva-assenta) .05s forwards}
+.js.pronto .centro>.rot{animation:assentar .8s var(--curva-assenta) .2s forwards}
+.js.pronto .centro>h1{animation:assentar .8s var(--curva-assenta) .3s forwards}
+.js.pronto .centro>.apoio{animation:assentar .8s var(--curva-assenta) .4s forwards}
+.js.pronto .centro>.botao{animation:assentar .8s var(--curva-assenta) .5s forwards}
+.js.pronto .rodape{animation:assentar .8s var(--curva-assenta) .6s forwards}
+@keyframes assentar{to{opacity:1;transform:none}}
+
+/* 2. o selo carimba por último (classe "carimbar" posta pelo script.js) */
+.js .selo.carimbar svg{animation:carimbo calc(var(--dur-descida) + var(--dur-assenta)) linear forwards}
+.js .selo.carimbar .marca-papel{animation:marca .9s var(--curva-assenta) var(--dur-descida) forwards}
+@keyframes carimbo{
+  0%{opacity:0;transform:translateY(-18px) scale(1.45) rotate(-9deg);animation-timing-function:var(--curva-carimbo)}
+  46%{opacity:1;transform:translateY(0) scale(.94,.9) rotate(-1deg);animation-timing-function:var(--curva-assenta)}   /* o impacto: achata um pouco */
+  100%{opacity:1;transform:none}
+}
+@keyframes marca{
+  0%{opacity:.55;transform:scale(.92)}
+  100%{opacity:0;transform:scale(1.32)}
+}
+.js .selo.carimbado svg{opacity:1}
+
+/* o lema gira devagar depois do carimbo */
+.js .selo.vivo .giro{animation:girar var(--giro-anel) linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+
+@media (hover:hover){
+  .js .selo.carimbado:not(.carimbar):hover svg{transform:translateY(-3px) rotate(-2deg);transition:transform .4s var(--curva-assenta)}
+}
+
+/* telas baixas */
+@media (max-height:600px){
+  :root{--selo:clamp(96px,22vh,150px)}
+  h1{font-size:clamp(1.5rem,4vw,2.2rem)}
+  .apoio{margin-bottom:16px}
+}
+
+/* celular deitado: selo à esquerda, texto à direita */
+@media (max-height:500px) and (orientation:landscape){
+  :root{--selo:clamp(110px,40vh,170px)}
+  .centro{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"selo rot" "selo h1" "selo apoio" "selo botao";column-gap:clamp(24px,5vw,56px);align-content:center;justify-items:start;text-align:left;padding:14px 0}
+  .selo{grid-area:selo;margin:0;align-self:center}
+  .rot{grid-area:rot}.centro h1{grid-area:h1;max-width:none}.apoio{grid-area:apoio;margin-bottom:12px}.botao{grid-area:botao}
+}
+
+/* reduzir movimento: tudo visível e parado */
+@media (prefers-reduced-motion:reduce){
+  .js .selo svg,.js .topo,.js .centro>:not(.selo),.js .rodape{opacity:1;transform:none;animation:none!important}
+  .js .selo .giro,.js .selo .marca-papel{animation:none!important}
+}
