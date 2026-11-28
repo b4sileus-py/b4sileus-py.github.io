@@ -118,3 +118,10 @@ h2{font:720 clamp(1.5rem,5.4vw,2.1rem)/1.12 var(--titulo);font-variation-setting
 @media (prefers-reduced-motion:reduce){
   *,*::before{animation:none!important;transition:none!important}
 }
+
+/* antes e depois: a arte original ao lado da página */
+.comparar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px;margin:8px 0 18px}
+.comparar figure{margin:0;min-width:0}
+.comparar img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 0;border:1px solid var(--obs-borda);background:#0c0d0f}
+.comparar figcaption{margin-top:8px;color:var(--claro-2);font:500 .68rem/1.45 var(--mono);letter-spacing:.04em}
+.seta-comparar{align-self:center;color:var(--ouro);font-size:1.2rem;margin-top:-28px}
